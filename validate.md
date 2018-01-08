@@ -20,6 +20,6 @@ Needed for type 1:
 1. record A needs more than one record B
 
 ## Type 3: like 2 a many to many, except it is stored in a list field in table A
-a. record A needs exactly one record B
-a. record A needs one or more record B
-a. record A needs more than one record B
+1. record A needs exactly one record B
+1. record A needs one or more record B
+1. record A needs more than one record B
