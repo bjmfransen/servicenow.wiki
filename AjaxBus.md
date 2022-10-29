@@ -25,6 +25,17 @@ new _RecordUtils.getRecordList({
 })
 ```
 
+This limitation holds for arguments for all methods, including the initialize-method. The single value needs to be stringifiable data, i.e. it needs to be acceptable to the JSON.stringify method. This will include:
+
+* string
+* number
+* boolean
+* array of stringifiable items
+* object with stringifiable values
+
+This limitation also holds for the method's return value.
+
+
 
 
 
