@@ -19,7 +19,7 @@ gs.info(recordList[2].manager.display);
 
 Note that the arguments are combined in a single objects. The reason for this is limitation 1. The client side uses a nearly identiacal syntax:
 
-```
+```javascript
 new _RecordUtils().getRecordList({
     table: 'sys_user',
     query: 'active=true',
@@ -34,7 +34,7 @@ new _RecordUtils().getRecordList({
 The only difference is that rather than returning the data itself, the client version of getRecordList returns a promise. The promises resolve function accepts the returned data as its argument.
 A less contrived example would be showing a user's email address in a catalog client script that runs onChange of a user-reference:
 
-```
+```javascript
 new _RecordUtils().getRecord({
     table: 'sys_user',
     sys_id: newValue,
