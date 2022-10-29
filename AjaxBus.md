@@ -11,7 +11,18 @@ The RecordUtils script include offers a set of methods retrieving and sending da
 Earlier versions of getRecordList had a more traditional call, accepting multiple, sequential arguments:
 
 ```
-getRecordList: function(table, query, fieldList, max)
+new __RecordUtils.getRecordList('sys_user', 'active=true', ['first_name', 'last_name', 'email'], max);
+```
+
+In design, a decision was made to combine these into a single options-argument. Most important reason for that is that this allows us to stringify the arguments object and send it to the server, where it can be parsed back into its original form. This way, client and server have access to identical data. The call then looks like this:
+
+```
+new _RecordUtils.getRecordList({
+    table: 'sys_user',
+    query: 'active=true',
+    fields: ['first_name', 'last_name', 'email'],
+    max: 5
+})
 ```
 
 
