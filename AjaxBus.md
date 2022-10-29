@@ -7,7 +7,7 @@ The AjaxBus eliminates the need to set up an Ajax call to exchange data between 
 The RecordUtils script include offers a set of methods retrieving and sending data to/from the database. We will use the getRecordList-method, which retrieves records from a table using a specified query. A list of fields is provided, limiting which fields values will be retrieved.
 Here is an example of how it might be called on the server:
 
-```
+```javascript
 var recordList = new _RecordUtils().getRecordList({
     table: 'sys_user',
     query: 'active=true',
