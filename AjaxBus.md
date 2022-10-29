@@ -1,5 +1,12 @@
-**Client side scripting**
+**Introduction**
 
-The AjaxBus eliminates the need to set up an Ajax call to exchange data between the client and the server. It allows for setting up a client side version of server side script include calls, using a very similar syntax. The only difference is that the asynchronous nature of the Ajax call forces the result to be processed using a promise, rather than directly as can be done on the server.
+The AjaxBus eliminates the need to set up an Ajax call to exchange data between the client and the server. It allows for setting up a client side version of server side script include calls, using a very similar syntax. The only difference is that the asynchronous nature of the Ajax call forces the result to be processed using a promise, rather than directly as can be done on the server. We will demonstrate functionality by using the __RecordUtils libraries. As we look at the functionality, we will encounter various limitations on the code that uses AjaxBus. These are not serious limitations, but without keeping them in mind, the AjaxBus library will not work.
+
+** __ReordUtils.getRecordList **
+
+The RecordUtils script include offers a set of methods retrieving and sending data to/from the database. We will use the getRecordList-method, which retrieves records from a table using a specified query. A list of fields is provided, limiting which fields values will be retrieved.
+
+* Limitation 1: methods can only accept one argument *
+
 
 
