@@ -17,7 +17,7 @@ var recordList = new _RecordUtils().getRecordList({
 gs.info(recordList[2].manager.display);
 ```
 
-Note that the arguments are combined in a single objects. The reason for this is limitation 1. The client side uses a nearly identiacal syntax:
+Note that the arguments are combined in a single objects. The reason for this is limitation 1. The client side uses a nearly identical syntax:
 
 ```javascript
 new _RecordUtils().getRecordList({
