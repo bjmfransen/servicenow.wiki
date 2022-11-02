@@ -81,7 +81,42 @@ The last two are single parameters. If a method should take more than one parame
 The functionality itself is wrapped in a promise, which will be returned. This encapsulates the asynchronous functionality provided by the GlideAjax-call. This call is made to the server side part of the library. The arguments mentioned above are passed to it, the final two in stringified form.
 When the call responds, the callback function is run with the response as its argument. We take the response and convert it back to an object. If something went wrong on the server, the hasError property will be true, and the promise will return the reject function. If the Ajax call succeeded, the resolve-function will be called. Both methods take the response data as their argument.
 
+## Server side
 
+The server side code looks like this:
+
+```var __AjaxBus = Class.create();
+__AjaxBus.prototype = Object.extendsObject(AbstractAjaxProcessor, {
+    run: function(){
+		var scriptIncludeName = ''+this.getParameter('script_include_name');
+		var methodName = ''+this.getParameter('method_name');
+		var options = JSON.parse(''+this.getParameter('options'));
+		var constructorOptions = JSON.parse(''+this.getParameter('constructor_options'));
+		var response = {
+			state: {
+				hasError: false
+			},
+			data: {}
+		};
+
+		// move this to a property
+		var whiteList = gs.getProperty('allowed.client.server.calls', '__RecordUtils.getRecordList,__RecordUtils.getRecord');
+		var isAllowed = whiteList.split(',').indexOf(scriptIncludeName+'.'+methodName) > -1;
+
+		if (isAllowed){
+			var si = new global[scriptIncludeName](constructorOptions);
+			response.data = si[methodName](options);
+		} else {
+			response.state.hasError = true;
+			response.state.message = scriptIncludeName+'.'+methodName+' is not whitelisted.';
+		}
+
+		return JSON.stringify(response);
+	}
+});
+```
+
+The parameters sent from the client are received and converted to strings (script include/method name) or parsed (options). After checking if the function was whitelisted, it is called in the global scope. Its response its then stringified and returned to the client
 
 # Example
 
