@@ -6,9 +6,7 @@ The AjaxBus eliminates the need to set up an Ajax call to exchange data between 
 
 To keep the generic library simple, some design choices were made that place some limitations on how to use it.
 
-## Limitations
-
-### Limitation 1: methods arguments and return values must be a single, stringifiable object
+## Limitation 1: methods arguments and return values must be a single, stringifiable object
 
 Consider an earlier, pure server side version of getRecordList, with a more traditional call, accepting multiple, sequential arguments:
 
@@ -29,16 +27,17 @@ This limitation holds for arguments for all methods, including the initialize-me
 This limitation also holds for the method's return value.
 
 
-### Limitation 2: global scope
+## Limitation 2: global scope
 
 The script include called needs to be in the global scope, for the AjaxBus to work. Provisions for other scopes can be made, but are not part of the current version of the library.
 
-### Limitation 3: security property
+## Limitation 3: security property
 
 If the above conditions are met, any library can be called from the client. This may constitute a security risk. To mitigate this risk, a property is introduced, where server calls need to be white-listed. Script include/method names are listed (comma separated), and checked server side. This way, the client side has no control over which methods can be called.
 
 ## Client side
 
+The first limitation allows us to keep both client and server libraries strikingly simple.
 The client side code looks like this:
 
 ```
