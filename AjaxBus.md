@@ -46,11 +46,11 @@ new __RecordUtils().getRecordListOptions({
 Here, all parameters are named, and placed in the options-object.
 
 
-## Limitation 2: global scope
+## 2: global scope
 
 The script include called needs to be in the global scope, for the AjaxBus to work. Provisions for other scopes can be made, but are not part of the current version of the library.
 
-## Limitation 3: security property
+## 3: security property
 
 If the above conditions are met, any library can be called from the client. This may constitute a security risk. To mitigate this, a property is introduced, where server calls need to be white-listed. Script include/method names are listed (comma separated), and checked server side. This way, the client side has no control over which methods can be called.
 
