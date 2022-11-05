@@ -4,17 +4,16 @@ The AjaxBus eliminates the need to set up an Ajax call to exchange data between 
 
 # Design
 
-To keep the generic library simple, some design choices were made that place some limitations on how to use it.
+To keep the generic library simple and robust, some design choices were made that place some limitations on how to use it. These are:
+- arguments and return values can only be a single, stringifiable object
+- script include must be in the global scope
+- script include/method name must be white listed in a property
 
-## Limitation 1: methods arguments and return values must be a single, stringifiable object
+## 1: methods arguments and return values must be a single, stringifiable object
 
-Consider an earlier, pure server side version of getRecordList, with a more traditional call, accepting multiple, sequential arguments:
-
-```
-new __RecordUtils.getRecordList('sys_user', 'active=true', ['first_name', 'last_name', 'email'], max);
-```
-
-In design, a decision was made to combine these into a single options-argument. Most important reason for that is that this allows us to stringify the arguments object and send it to the server, where it can be parsed back into its exact, original form. This way, client and server have access to identical data.
+Functions can take multiple arguments, but passing those arguments from the client to the server is not without its difficulties. To bypass those, we have chosen to pass only single objects to and from the server. This argument is called options, and contains all parameters as key-value pairs. This object van be stringified and sent to the server, where it is parsed and passed on to the method to be called.
+The method itself also returns an options-object, which follows the reverse route: it is sent to the client in stringified form. On the client it is parsed, and passed on as argument to the resolve function.
+This ensures that both client and server have access to the exact same data.
 
 This limitation holds for arguments for all methods, including the initialize-method. The single value needs to be stringifiable data, i.e. it needs to be acceptable to the JSON.stringify method. This will include:
 
@@ -26,6 +25,26 @@ This limitation holds for arguments for all methods, including the initialize-me
 
 This limitation also holds for the method's return value.
 
+As an example, look at the server side version of getRecordList, with a more traditional call, accepting multiple, sequential arguments:
+
+```
+new __RecordUtils().getRecordList('sys_user', 'active=true', ['first_name', 'last_name', 'email'], max);
+```
+
+To accomodate the AjaxBus, a new version of this method was created:
+
+
+```
+new __RecordUtils().getRecordListOptions({
+	table: 'sys_user', 
+	query: 'active=true', 
+	fieldList: ['first_name', 'last_name', 'email'], 
+	max: max
+});
+```
+
+Here, all parameters are named, and placed in the options-object.
+
 
 ## Limitation 2: global scope
 
@@ -33,7 +52,9 @@ The script include called needs to be in the global scope, for the AjaxBus to wo
 
 ## Limitation 3: security property
 
-If the above conditions are met, any library can be called from the client. This may constitute a security risk. To mitigate this risk, a property is introduced, where server calls need to be white-listed. Script include/method names are listed (comma separated), and checked server side. This way, the client side has no control over which methods can be called.
+If the above conditions are met, any library can be called from the client. This may constitute a security risk. To mitigate this, a property is introduced, where server calls need to be white-listed. Script include/method names are listed (comma separated), and checked server side. This way, the client side has no control over which methods can be called.
+
+# Code 
 
 ## Client side
 
